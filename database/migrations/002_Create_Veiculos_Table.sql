@@ -1,0 +1,27 @@
+CREATE TABLE `diagxtea_basedados1`.`od_veiculo_cliente` (`id` INT NOT NULL AUTO_INCREMENT , `id_veiculo` INT NOT NULL , `id_cliente` INT NOT NULL, `created_at` DATETIME NOT NULL , `created_by` INT(11) NOT NULL , `updated_at` DATETIME NOT NULL , `updated_by` INT(11) NOT NULL  , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `od_veiculo_cliente` ADD CONSTRAINT `fk_od_veiculo_cliente_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `od_clientes`(`id`) ON DELETE CASCADE ON UPDATE CASCADE; 
+ALTER TABLE `od_veiculo_cliente` ADD CONSTRAINT `fk_od_veiculo_cliente_veiculo` FOREIGN KEY (`id_veiculo`) REFERENCES `veiculos`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- Add audit fields to veiculos table
+ALTER TABLE `veiculos` ADD COLUMN `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `id_user`;
+ALTER TABLE `veiculos` ADD COLUMN `created_by` INT(11) NOT NULL DEFAULT 0 AFTER `created_at`;
+ALTER TABLE `veiculos` ADD COLUMN `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER `created_by`;
+ALTER TABLE `veiculos` ADD COLUMN `updated_by` INT(11) NOT NULL DEFAULT 0 AFTER `updated_at`;
+
+-- Add audit fields to versao table
+ALTER TABLE `versao` ADD COLUMN `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE `versao` ADD COLUMN `created_by` INT(11) NOT NULL DEFAULT 0;
+ALTER TABLE `versao` ADD COLUMN `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+ALTER TABLE `versao` ADD COLUMN `updated_by` INT(11) NOT NULL DEFAULT 0;
+
+-- Add audit fields to modelo table
+ALTER TABLE `modelo` ADD COLUMN `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE `modelo` ADD COLUMN `created_by` INT(11) NOT NULL DEFAULT 0;
+ALTER TABLE `modelo` ADD COLUMN `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+ALTER TABLE `modelo` ADD COLUMN `updated_by` INT(11) NOT NULL DEFAULT 0;
+
+-- Add audit fields to marca table
+ALTER TABLE `marca` ADD COLUMN `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE `marca` ADD COLUMN `created_by` INT(11) NOT NULL DEFAULT 0;
+ALTER TABLE `marca` ADD COLUMN `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+ALTER TABLE `marca` ADD COLUMN `updated_by` INT(11) NOT NULL DEFAULT 0;

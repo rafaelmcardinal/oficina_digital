@@ -1,0 +1,2 @@
+--TABLEA OD_CLIENTES
+CREATE TABLE `diagxtea_basedados1`.`od_clientes` (`id` INT(11) NOT NULL AUTO_INCREMENT , `created_at` DATETIME NOT NULL , `created_by` INT(11) NOT NULL , `updated_at` DATETIME NOT NULL , `updated_by` INT(11) NOT NULL , `nome` VARCHAR(256) NOT NULL , `email` VARCHAR(256) NOT NULL , `telemovel` VARCHAR(256) NOT NULL , `user_id` INT NOT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
